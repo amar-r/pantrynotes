@@ -41,7 +41,7 @@ async function deliver({ sql, now, account, network, email, sign, key, send }) {
   try {
     result = await send("https://api.resend.com/emails", {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: "Bearer " + key,
@@ -58,7 +58,22 @@ async function deliver({ sql, now, account, network, email, sign, key, send }) {
           ". It expires in 10 minutes. If you did not request this code, ignore this email.",
       }),
     });
-  } catch {
+  } catch (err) {
+    // Record a classification only. Do not store addresses, keys or provider messages.
+    const category = /timeout/i.test(err.name)
+      ? "timeout"
+      : /header/i.test(err.message)
+        ? "headers"
+        : /invocation/i.test(err.message)
+          ? "binding"
+          : /network|connection|dns|internal|socket/i.test(err.message)
+            ? "network"
+            : "transport";
+    await sql(
+      "UPDATE deliveries SET outcome=? WHERE sent=?",
+      category,
+      now,
+    ).run();
     return unavailable();
   }
   const used = (name) =>
@@ -72,9 +87,10 @@ async function deliver({ sql, now, account, network, email, sign, key, send }) {
     ? await sign("code:" + account + ":" + now + ":" + code)
     : null;
   await sql(
-    "UPDATE deliveries SET proof=?, pause_until=? WHERE sent=?",
+    "UPDATE deliveries SET proof=?, pause_until=?, outcome=? WHERE sent=?",
     proof,
     pause,
+    String(result.status),
     now,
   ).run();
   await sql(
@@ -90,7 +106,7 @@ export async function handle(
   request,
   env,
   now = Math.floor(Date.now() / 1000),
-  send = fetch,
+  send = (url, options) => globalThis.fetch(url, options),
 ) {
   const url = new URL(request.url);
   if (url.pathname != "/api/reviews") return error("Not found", 404);

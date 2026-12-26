@@ -8,6 +8,7 @@ const start = 1800000000;
 function fixture() {
   const db = new DatabaseSync(":memory:");
   db.exec(readFileSync("worker/migrations/0001_reviews.sql", "utf8"));
+  db.exec(readFileSync("worker/migrations/0002_outcome.sql", "utf8"));
   const env = {
     AUTH_SECRET: "test",
     RESEND_API_KEY: "mock",
