@@ -1,0 +1,112 @@
+{
+  "recipes": [
+    {
+      "id": 8,
+      "title": "Garlic Parmesan Chicken Thighs",
+      "description": "Grilled chicken thighs with smoked paprika, garlic and a finishing layer of melted Parmesan.",
+      "cookTime": "35–45 minutes",
+      "servings": "Serves 4 with leftovers",
+      "tags": [
+        "Chicken",
+        "Grilled",
+        "Meal Prep"
+      ],
+      "timing": "Prep 5 minutes · Grill 375°F for about 30–40 minutes · Cook to 165°F · Allow extra time for preheating.",
+      "ingredients": [
+        "2½ lb boneless, skinless chicken thighs",
+        "2 tablespoons extra virgin olive oil",
+        "½ cup grated Parmesan",
+        "1½ teaspoons garlic powder",
+        "1 teaspoon onion powder",
+        "1 teaspoon smoked paprika",
+        "½ teaspoon Italian seasoning",
+        "¾ teaspoon sea salt"
+      ],
+      "instructions": [
+        "Preheat a pellet grill to 375°F.",
+        "Toss the chicken with the olive oil and dry seasonings. Set the Parmesan aside.",
+        "Spread the thighs directly on the grill grates in a single layer and close the lid.",
+        "Grill for 25–30 minutes. Use a meat thermometer to check the thickest part of each thigh, starting with the smaller pieces.",
+        "Sprinkle the Parmesan over the thighs. Close the lid and grill for another 5–10 minutes, or until the cheese melts and each thigh reaches at least 165°F."
+      ],
+      "notes": "Slice the chilled thighs into thin strips. Roll them into a wrap or toss them with cold pesto pasta."
+    },
+    {
+      "id": 9,
+      "title": "Cheddar Cheeseburger Meatloaf",
+      "description": "Sharp cheddar and a little yellow mustard give this grilled meatloaf its cheeseburger flavor.",
+      "cookTime": "68–88 minutes",
+      "servings": "Serves 4 with leftovers",
+      "tags": [
+        "Beef",
+        "Grilled",
+        "Meal Prep"
+      ],
+      "timing": "Prep 8 minutes · Grill 350°F for about 50–70 minutes · Rest 10 minutes · Cook to 160°F · Allow extra time for preheating.",
+      "ingredients": [
+        "2 lb grass-fed ground beef, 90% lean",
+        "2 eggs",
+        "1 cup shredded sharp cheddar",
+        "½ cup grated Parmesan",
+        "1 tablespoon yellow mustard",
+        "1 teaspoon garlic powder",
+        "1 teaspoon onion powder",
+        "1 teaspoon smoked paprika",
+        "¾ teaspoon sea salt",
+        "½ teaspoon black pepper"
+      ],
+      "instructions": [
+        "Preheat a pellet grill to 350°F. Line a rimmed, grill-safe baking sheet with foil.",
+        "Gently mix all the ingredients in a large bowl until just combined.",
+        "Shape the mixture into one even loaf about 2 inches thick on the baking sheet.",
+        "Insert a temperature probe into the center of the loaf, keeping the tip clear of the pan.",
+        "Place the sheet on the grill, close the lid and cook until the center reaches 160°F. Start checking at 50 minutes.",
+        "Rest for 10 minutes before slicing."
+      ],
+      "notes": "Slice the chilled meatloaf thinly and layer it on sandwich bread with mustard and pickles."
+    },
+    {
+      "id": 10,
+      "title": "Honey Garlic Chicken",
+      "description": "Brush the thighs with honey, garlic and coconut aminos for a sweet, savory glaze.",
+      "cookTime": "35–45 minutes",
+      "servings": "Serves 4 with leftovers",
+      "tags": [
+        "Chicken",
+        "Grilled",
+        "Meal Prep"
+      ],
+      "timing": "Prep 5 minutes · Grill 375°F for about 30–40 minutes · Cook to 165°F · Allow extra time for preheating.",
+      "ingredients": [
+        "2½ lb boneless, skinless chicken thighs",
+        "2 tablespoons honey",
+        "2 tablespoons coconut aminos",
+        "1 tablespoon extra virgin olive oil",
+        "1 teaspoon garlic powder",
+        "1 teaspoon onion powder",
+        "½ teaspoon smoked paprika",
+        "½ teaspoon sea salt"
+      ],
+      "instructions": [
+        "Preheat a pellet grill to 375°F.",
+        "Whisk the honey, coconut aminos and olive oil together. Pour half into a clean bowl for glazing before adding any raw chicken.",
+        "Toss the chicken with the remaining mixture and dry seasonings.",
+        "Spread the thighs directly on the grill grates in a single layer. Close the lid and grill for about 25 minutes.",
+        "Brush the chicken with the reserved glaze using a clean brush.",
+        "Close the lid and grill for another 5–15 minutes. Use a meat thermometer to check that the thickest part of each thigh reaches at least 165°F."
+      ],
+      "notes": "Slice the chilled chicken and tuck it into a sandwich, or dice it and pack it with crackers and sliced cucumbers."
+    }
+  ],
+  "links": [
+    [
+      "Safe cooking temperatures",
+      "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+    ],
+    [
+      "Storing leftovers safely",
+      "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety"
+    ]
+  ],
+  "storage": "Set aside leftovers in shallow containers and refrigerate within 2 hours of cooking, or within 1 hour if the outdoor temperature is above 90°F. Keep the refrigerator at 40°F or below."
+}

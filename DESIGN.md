@@ -1,0 +1,2 @@
+# PantryNotes
+Read mode for the kitchen. A warm paper background and high-contrast ink keep the index readable under bright counter lights. Use Fraunces for recipe names and DM Sans for measurements and controls. Tomato red marks actions and active selections. Use Lucide icons for quick ingredient recognition. No generated imagery. Collapse the index into a single list on phones and keep the ingredient checklist above the steps.

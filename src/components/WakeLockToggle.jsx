@@ -1,63 +1,78 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect, useState } from "react";
 
-const WakeLockToggle = () => {
-  const [wakeLock, setWakeLock] = useState(null);
-  const [isActive, setIsActive] = useState(false);
-  const [isSupported] = useState(() => 'wakeLock' in navigator);
-
-  const requestWakeLock = useCallback(async () => {
-    try {
-      const lock = await navigator.wakeLock.request('screen');
-      setWakeLock(lock);
-      setIsActive(true);
-      lock.addEventListener('release', () => {
-        setIsActive(false);
-        setWakeLock(null);
-      });
-    } catch (err) {
-      console.warn('Wake lock request failed:', err);
+export default function WakeLockToggle() {
+  const [requested, setRequested] = useState(false);
+  const [status, setStatus] = useState("off");
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    if (!requested) {
+      setStatus("off");
+      return;
     }
-  }, []);
-
-  const releaseWakeLock = useCallback(async () => {
-    if (wakeLock) await wakeLock.release();
-  }, [wakeLock]);
-
-  const toggle = useCallback(() => {
-    if (isActive) releaseWakeLock();
-    else requestWakeLock();
-  }, [isActive, requestWakeLock, releaseWakeLock]);
-
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible' && isActive && !wakeLock) {
-        requestWakeLock();
+    let lock,
+      pending = false,
+      cancelled = false;
+    async function acquire() {
+      if (cancelled || pending || lock || document.hidden) return;
+      pending = true;
+      setStatus("pending");
+      try {
+        const next = await navigator.wakeLock.request("screen");
+        if (cancelled) {
+          await next.release();
+          return;
+        }
+        if (next.released) {
+          setStatus("failed");
+          return;
+        }
+        lock = next;
+        setStatus("active");
+        next.addEventListener(
+          "release",
+          () => {
+            if (cancelled) return;
+            lock = null;
+            setStatus("failed");
+          },
+          { once: true },
+        );
+      } catch {
+        if (!cancelled) setStatus("failed");
+      } finally {
+        pending = false;
       }
+    }
+    document.addEventListener("visibilitychange", acquire);
+    acquire();
+    return () => {
+      cancelled = true;
+      document.removeEventListener("visibilitychange", acquire);
+      lock?.release().catch(() => {});
     };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, [isActive, wakeLock, requestWakeLock]);
-
-  useEffect(() => {
-    return () => { if (wakeLock) wakeLock.release(); };
-  }, [wakeLock]);
-
-  if (!isSupported) return null;
-
+  }, [requested, attempt]);
+  if (!navigator.wakeLock) return null;
   return (
-    <button
-      onClick={toggle}
-      className={`text-xs px-2 py-1 transition-colors duration-150 ${
-        isActive
-          ? 'text-green-700 dark:text-green-400'
-          : 'text-stone-400 dark:text-neutral-500 hover:text-stone-700 dark:hover:text-neutral-300'
-      }`}
-      aria-label={isActive ? 'Screen on — tap to disable' : 'Keep screen on'}
-      title={isActive ? 'Screen will stay on — tap to disable' : 'Tap to keep screen on while cooking'}
-    >
-      {isActive ? 'Screen on' : 'Screen on?'}
-    </button>
+    <>
+      <button
+        aria-label="Keep screen on"
+        aria-pressed={status === "active"}
+        onClick={() => setRequested(!requested)}
+      >
+        {status === "active"
+          ? "Screen on"
+          : status === "failed"
+            ? "Cancel"
+            : status === "pending"
+              ? "Enabling…"
+              : "Keep screen on"}
+      </button>
+      {status === "failed" && (
+        <div className="lock-error" role="status">
+          Screen may turn off.
+          <button onClick={() => retry((n) => n + 1)}>Retry</button>
+        </div>
+      )}
+    </>
   );
-};
-
-export default WakeLockToggle;
+}
