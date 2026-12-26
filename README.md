@@ -10,7 +10,7 @@ The cookbook works independently of Supabase. With no project configured the rev
 
 1. Use a dedicated Supabase project. Run reviews.sql once in its SQL editor. The private table has one row per recipe and account. Public readers receive ratings, names, timestamps and comments through pantry_reviews. Authenticated writes check the confirmed email on the server.
 2. Enable email signups and require email confirmation. Configure an SMTP sender for public delivery. In the Magic Link and Confirm Signup templates include the one-time code using `{{ .Token }}`. The form accepts a code on the recipe page. Test both a new and a returning reader.
-3. Set the two public build variables below in .env.local for development and as GitHub Actions repository variables for Pages. Use only the project's publishable key. Never put a service role or secret key in the browser.
+3. Set the two public build variables below in .env.local for development and in .env.production for the Pages build. Use only the project's publishable key. Never put a service role or secret key in the browser.
 4. Restart Vite or rebuild after changes. Verify with two different inboxes, then open a signed-out window to check the average and comments. Editing a review replaces that reader’s earlier score. To moderate, remove the relevant row in pantry_private.reviews.
 
 ```dotenv
@@ -20,4 +20,4 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 
 ## Publishing
 
-The existing GitHub Pages workflow deploys main to the domain in public/CNAME. Pull requests run checks only. Publishing is separate from previewing locally.
+The GitHub Pages workflow builds pushes to main and pull requests targeting main. Review the commit before approving its github-pages deployment. The custom domain is in public/CNAME.
