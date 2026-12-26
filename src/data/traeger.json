@@ -2,18 +2,18 @@
   "recipes": [
     {
       "id": 8,
-      "title": "Garlic Parmesan Chicken Thighs",
-      "description": "Grilled chicken thighs with smoked paprika, garlic and a finishing layer of melted Parmesan.",
-      "cookTime": "35–45 minutes",
+      "title": "Garlic Parmesan Chicken Breasts",
+      "description": "Grill chicken breasts with garlic and smoked paprika, then finish them with melted Parmesan.",
+      "cookTime": "25–35 minutes",
       "servings": "Serves 4 with leftovers",
       "tags": [
         "Chicken",
         "Grilled",
         "Meal Prep"
       ],
-      "timing": "Prep 5 minutes · Grill 375°F for about 30–40 minutes · Cook to 165°F · Allow extra time for preheating.",
+      "timing": "Prep 5 minutes · Grill 375°F for about 20–30 minutes · Cook to 165°F · Allow extra time for preheating.",
       "ingredients": [
-        "2½ lb boneless, skinless chicken thighs",
+        "2½ lb boneless, skinless chicken breasts",
         "2 tablespoons extra virgin olive oil",
         "½ cup grated Parmesan",
         "1½ teaspoons garlic powder",
@@ -25,60 +25,57 @@
       "instructions": [
         "Preheat a pellet grill to 375°F.",
         "Toss the chicken with the olive oil and dry seasonings. Set the Parmesan aside.",
-        "Spread the thighs directly on the grill grates in a single layer and close the lid.",
-        "Grill for 25–30 minutes. Use a meat thermometer to check the thickest part of each thigh, starting with the smaller pieces.",
-        "Sprinkle the Parmesan over the thighs. Close the lid and grill for another 5–10 minutes, or until the cheese melts and each thigh reaches at least 165°F."
+        "Spread the breasts directly on the grill grates in a single layer and close the lid.",
+        "Grill for about 15 minutes, flipping once halfway through. Check the temperature.",
+        "Sprinkle the Parmesan over the breasts. Close the lid and grill for another 5–15 minutes, checking every few minutes until each breast reaches 165°F."
       ],
-      "notes": "Slice the chilled thighs into thin strips. Roll them into a wrap or toss them with cold pesto pasta."
+      "tip": "Choose breasts of similar thickness, about 1 inch, so you can grill them whole. Check thin pieces early. Insert a thermometer from the side into the thickest part of each breast. Remove each piece as it reaches 165°F. Thicker pieces may need extra time.",
+      "notes": "Slice the chilled chicken into thin strips. Serve on its own, roll into a wrap or toss with pesto pasta."
     },
     {
-      "id": 9,
-      "title": "Cheddar Cheeseburger Meatloaf",
-      "description": "Sharp cheddar and a little yellow mustard give this grilled meatloaf its cheeseburger flavor.",
-      "cookTime": "68–88 minutes",
-      "servings": "Serves 4 with leftovers",
+      "id": 11,
+      "title": "Grilled Beef and Monterey Jack Quesadillas",
+      "description": "Fold seasoned beef and Monterey Jack into tortillas and crisp them on a pellet grill or griddle.",
+      "cookTime": "20–25 minutes",
+      "servings": "8 quesadillas",
       "tags": [
         "Beef",
         "Grilled",
         "Meal Prep"
       ],
-      "timing": "Prep 8 minutes · Grill 350°F for about 50–70 minutes · Rest 10 minutes · Cook to 160°F · Allow extra time for preheating.",
+      "timing": "Hands-on time 10–15 minutes · Grill 400°F · Cook beef to 160°F · Allow extra time for preheating.",
       "ingredients": [
-        "2 lb grass-fed ground beef, 90% lean",
-        "2 eggs",
-        "1 cup shredded sharp cheddar",
-        "½ cup grated Parmesan",
-        "1 tablespoon yellow mustard",
+        "1½ lb lean ground beef (90/10)",
         "1 teaspoon garlic powder",
-        "1 teaspoon onion powder",
         "1 teaspoon smoked paprika",
-        "¾ teaspoon sea salt",
-        "½ teaspoon black pepper"
+        "½ teaspoon ground cumin",
+        "½ teaspoon sea salt",
+        "2 tablespoons water",
+        "8 medium (8-inch) store-bought tortillas made without seed oils or oats",
+        "2 cups shredded Monterey Jack"
       ],
       "instructions": [
-        "Preheat a pellet grill to 350°F. Line a rimmed, grill-safe baking sheet with foil.",
-        "Gently mix all the ingredients in a large bowl until just combined.",
-        "Shape the mixture into one even loaf about 2 inches thick on the baking sheet.",
-        "Insert a temperature probe into the center of the loaf, keeping the tip clear of the pan.",
-        "Place the sheet on the grill, close the lid and cook until the center reaches 160°F. Start checking at 50 minutes.",
-        "Rest for 10 minutes before slicing."
+        "Preheat a pellet grill to 400°F. For a quicker start, use a griddle over medium heat instead.",
+        "In a regular skillet over medium-high heat, brown the beef, breaking it into small crumbles, about 7–9 minutes. Stir in the seasonings and water. Cook until the liquid evaporates and the beef reaches 160°F.",
+        "For a lower-carb option, set aside some beef to serve in a bowl with melted cheese. For each quesadilla, sprinkle 2 tablespoons of cheese over half a tortilla, add a thin layer of beef, top with 2 more tablespoons of cheese and fold closed.",
+        "Grill for 2–3 minutes per side, turning with a wide spatula, until lightly crisp and melted inside. Check early if using the griddle."
       ],
-      "notes": "Slice the chilled meatloaf thinly and layer it on sandwich bread with mustard and pickles."
+      "notes": "Refrigerate extra quesadillas in a single layer so they cool quickly. Cut into triangles or strips and pack chilled."
     },
     {
       "id": 10,
       "title": "Honey Garlic Chicken",
-      "description": "Brush the thighs with honey, garlic and coconut aminos for a sweet, savory glaze.",
-      "cookTime": "35–45 minutes",
+      "description": "Brush grilled chicken breasts with a honey, garlic and coconut aminos glaze.",
+      "cookTime": "25–35 minutes",
       "servings": "Serves 4 with leftovers",
       "tags": [
         "Chicken",
         "Grilled",
         "Meal Prep"
       ],
-      "timing": "Prep 5 minutes · Grill 375°F for about 30–40 minutes · Cook to 165°F · Allow extra time for preheating.",
+      "timing": "Prep 5 minutes · Grill 375°F for about 20–30 minutes · Cook to 165°F · Allow extra time for preheating.",
       "ingredients": [
-        "2½ lb boneless, skinless chicken thighs",
+        "2½ lb boneless, skinless chicken breasts",
         "2 tablespoons honey",
         "2 tablespoons coconut aminos",
         "1 tablespoon extra virgin olive oil",
@@ -91,11 +88,12 @@
         "Preheat a pellet grill to 375°F.",
         "Whisk the honey, coconut aminos and olive oil together. Pour half into a clean bowl for glazing before adding any raw chicken.",
         "Toss the chicken with the remaining mixture and dry seasonings.",
-        "Spread the thighs directly on the grill grates in a single layer. Close the lid and grill for about 25 minutes.",
+        "Spread the breasts directly on the grill grates in a single layer. Close the lid and grill for about 15 minutes, flipping once halfway through. Check the temperature.",
         "Brush the chicken with the reserved glaze using a clean brush.",
-        "Close the lid and grill for another 5–15 minutes. Use a meat thermometer to check that the thickest part of each thigh reaches at least 165°F."
+        "Close the lid and grill for another 5–15 minutes, or until each breast reaches at least 165°F."
       ],
-      "notes": "Slice the chilled chicken and tuck it into a sandwich, or dice it and pack it with crackers and sliced cucumbers."
+      "tip": "Choose breasts of similar thickness, about 1 inch, so you can grill them whole. Check thin pieces early. Insert a thermometer from the side into the thickest part of each breast. Remove each piece as it reaches 165°F. Thicker pieces may need extra time.",
+      "notes": "Dice the chilled chicken for a packed lunch or slice it for a sandwich."
     }
   ],
   "links": [

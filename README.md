@@ -2,7 +2,7 @@
 
 Use Node 22 or newer. Run `npm ci`, then `npm run dev`. Run `npm test` for isolated Postgres permission tests and `npm run build` to produce the static site in dist.
 
-The seven original records in src/data/recipes.json retain their IDs and /#/recipe/ links. The three additions and the storage notes live in src/data/traeger.json. Their total times include prep and resting and exclude preheating. Saved recipes stay in this browser. The old placeholder admin login was removed. Edit recipes in the JSON files. For new dishes, also update the icon and duration mappings in src/App.jsx and allow their IDs in the database constraint.
+The remaining original records in src/data/recipes.json retain their IDs and /#/recipe/ links. The three additions and the storage notes live in src/data/traeger.json. Their total times include prep and exclude preheating. Saved recipes stay in this browser. The old placeholder admin login was removed. Edit recipes in the JSON files. For new dishes, also update the summary and duration mappings in src/App.jsx and allow their IDs in the database constraint.
 
 ## Enable public reviews
 

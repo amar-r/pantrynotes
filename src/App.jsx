@@ -44,7 +44,7 @@ const flavorNotes = {
   5: "Smoked paprika, garlic & a pinch of cayenne",
   6: "Crispy edges, sharp cheddar & toasted buns",
   8: "Smoked paprika & melted Parmesan",
-  9: "Sharp cheddar & a hint of mustard",
+  11: "Seasoned beef, melted cheese & crisp tortillas",
   10: "Honey, garlic & coconut aminos",
 };
 const filters = [
@@ -57,13 +57,11 @@ const filters = [
   "30 min or less",
 ];
 // Planning times include required waits. Quinoa cooking time is unspecified.
-const minutes = [0, 75, 25, 5, 720, 5, 15, 270, 45, 88, 45];
-const requiresGrains = (recipe) => [1, 2, 7].includes(recipe.id);
+const minutes = { 2: 25, 3: 5, 4: 720, 5: 5, 6: 15, 8: 35, 10: 35, 11: 25 };
 const prep = {
-  1: "Includes at least 30 min marinating",
   2: "Allow extra time if starting with dry quinoa",
-  7: "30 min with chilled rice · Chill for at least 4 hours",
 };
+const requiresGrains = (recipe) => Boolean(prep[recipe.id]);
 function timeLabel(r, compact) {
   if (prep[r.id]) {
     const duration = formatDuration(minutes[r.id] + " minutes", compact);
@@ -381,8 +379,8 @@ function Index({
                 requiresGrains(r) &&
                 (index === 0 || !requiresGrains(list[index - 1])) && (
                   <div className="sort-help">
-                    <h3>With cooked grains</h3>Times include chilling and
-                    marinating. Add time to cook the rice or quinoa.
+                    <h3>With cooked grains</h3>Allow extra time to cook the
+                    grains.
                   </div>
                 )}
               <div className="row">
@@ -443,7 +441,7 @@ function Index({
     </>
   );
 }
-function Jump({ to, children }) {
+function Jump({ to }) {
   return (
     <button
       className="jump"
@@ -453,7 +451,7 @@ function Jump({ to, children }) {
         target.scrollIntoView({ block: "start" });
       }}
     >
-      {children || to}
+      {to}
     </button>
   );
 }
@@ -508,13 +506,7 @@ function Ingredients({ r }) {
       </div>
       {r.ingredients.map((line) =>
         line.endsWith(":") ? (
-          <strong
-            key={line}
-            id={line === "Marinade:" ? "marinade" : undefined}
-            tabIndex={line === "Marinade:" ? -1 : undefined}
-          >
-            {line.slice(0, -1)}
-          </strong>
+          <strong key={line}>{line.slice(0, -1)}</strong>
         ) : (
           <label key={line}>
             <input
@@ -532,7 +524,6 @@ function Ingredients({ r }) {
           </label>
         ),
       )}
-      {r.id === 1 && <Jump to="marinade-step">Back to step 1</Jump>}
     </section>
   );
 }
@@ -591,12 +582,8 @@ function Detail({ saved, toggle, reviews }) {
       </div>
       {prep[r.id] && (
         <p className="timing">
-          {r.id === 7
-            ? "Allow 4 hours to chill cooked rice and 30 minutes to stir-fry. If the rice is already cold, start at step 2."
-            : r.id === 2
-              ? "Allow 25 minutes for the chicken, sauce and broccoli. If you’re starting with dry quinoa, allow extra time to cook it."
-              : r.cookTime +
-                ". Start with 2 cups of cooked brown rice or quinoa."}
+          Allow 25 minutes for the chicken, sauce and broccoli. If you’re
+          starting with dry quinoa, allow extra time to cook it.
         </p>
       )}
       {r.timing && <p className="timing">{formatDuration(r.timing)}</p>}
@@ -613,18 +600,10 @@ function Detail({ saved, toggle, reviews }) {
             </h2>
             <Jump to="Ingredients" />
           </div>
+          {r.tip && <p>{r.tip}</p>}
           <ol>
             {r.instructions.map((line, i) => (
-              <li
-                key={i}
-                id={r.id === 1 && i === 0 ? "marinade-step" : undefined}
-                tabIndex={r.id === 1 && i === 0 ? -1 : undefined}
-              >
-                {formatDuration(line)}
-                {r.id === 1 && i === 0 && (
-                  <Jump to="marinade">See marinade amounts</Jump>
-                )}
-              </li>
+              <li key={i}>{formatDuration(line)}</li>
             ))}
           </ol>
           {r.application && (

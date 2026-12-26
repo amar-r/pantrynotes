@@ -3,7 +3,7 @@ begin;
 create schema if not exists pantry_private;
 revoke all on schema pantry_private from public, anon, authenticated;
 create table pantry_private.reviews (
- recipe integer not null check (recipe between 1 and 10),
+ recipe integer not null check (recipe in (2, 3, 4, 5, 6, 8, 10, 11)),
  author uuid not null references auth.users on delete cascade,
  stars integer not null check (stars between 1 and 5),
  nickname text not null check (char_length(trim(nickname)) between 1 and 40 and position('@' in nickname)=0),

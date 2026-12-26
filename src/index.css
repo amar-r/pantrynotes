@@ -682,10 +682,6 @@ nav a {
   height: 18px;
   margin: 0;
 }
-#marinade,
-#marinade-step {
-  scroll-margin-top: 16px;
-}
 .detail h1:focus {
   outline: none;
 }
