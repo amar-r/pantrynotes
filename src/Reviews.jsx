@@ -1,47 +1,45 @@
 import { useEffect, useState, useCallback } from "react";
-import { createClient } from "@supabase/supabase-js";
 import { Star } from "lucide-react";
-const { VITE_SUPABASE_URL: url, VITE_SUPABASE_PUBLISHABLE_KEY: key } =
-  import.meta.env;
-const db =
-  url && key
-    ? createClient(url, key, { auth: { detectSessionInUrl: false } })
-    : null;
+async function api(body) {
+  const response = await fetch(
+    "/api/reviews",
+    body
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }
+      : {},
+  );
+  const result = await response.json();
+  if (!response.ok)
+    throw Object.assign(new Error(result.message), { status: response.status });
+  return result;
+}
 export function useReviews() {
-  const [user, set] = useState(null),
-    [data, load] = useState([]),
-    [status, msg] = useState(
-      db
-        ? "Loading reviews…"
-        : "Ratings and comments are currently unavailable.",
-    );
+  const [state, set] = useState({ data: [], status: "Loading reviews…" });
   const [version, bump] = useState(0);
   const refresh = useCallback(() => bump((v) => v + 1), []);
   useEffect(() => {
-    if (!db) return;
-    const {
-      data: { subscription },
-    } = db.auth.onAuthStateChange((_, session) =>
-      set(session?.user.id || null),
-    );
-    return () => subscription.unsubscribe();
-  }, []);
-  useEffect(() => {
-    if (!db) return;
     let live = true;
-    load([]);
-    msg("Loading reviews…");
-    db.rpc("pantry_reviews").then(({ data, error }) => {
-      if (live) {
-        load(data || []);
-        msg(error ? "Could not load reviews. Please retry." : "");
-      }
-    });
+    api()
+      .then((result) => {
+        if (live)
+          set({
+            ...result,
+            status: "",
+            enabled: result.user || result.canSend || result.data.length > 0,
+          });
+      })
+      .catch(() => {
+        if (live)
+          set({ data: [], status: "Could not load reviews. Please retry." });
+      });
     return () => {
       live = false;
     };
-  }, [user, version]);
-  return { user, data, status, refresh, enabled: Boolean(db) };
+  }, [version]);
+  return { ...state, refresh };
 }
 export function average(rows) {
   return rows.length ? rows.reduce((a, r) => a + r.stars, 0) / rows.length : 0;
@@ -56,7 +54,7 @@ export function Rating({ rows }) {
     </span>
   );
 }
-export function Reviews({ id, rows, user, status, refresh }) {
+export function Reviews({ id, rows, user, canSend, status, refresh }) {
   const mine = rows.find((r) => r.mine);
   return (
     <section id="reviews">
@@ -72,13 +70,17 @@ export function Reviews({ id, rows, user, status, refresh }) {
         <>
           {rows.length ? (
             <Rating rows={rows} />
-          ) : (
+          ) : user || canSend ? (
             <p>Be the first to rate this recipe.</p>
+          ) : null}
+          {user || canSend ? (
+            <ReviewForm
+              key={id + ":" + user + ":" + mine?.updated}
+              {...{ user, mine, id, refresh }}
+            />
+          ) : (
+            <p>Email verification is temporarily unavailable.</p>
           )}
-          <ReviewForm
-            key={user + ":" + mine?.updated}
-            {...{ user, mine, id, refresh }}
-          />
           {rows.map((row, i) => (
             <article key={i}>
               <strong>{row.nickname}</strong> ·{" "}
@@ -104,6 +106,7 @@ function ReviewForm({ user, mine, id, refresh }) {
     try {
       await task();
     } catch (e) {
+      if (e.status === 401) refresh();
       warn(e.message || "Please try again.");
     } finally {
       wait(false);
@@ -114,24 +117,26 @@ function ReviewForm({ user, mine, id, refresh }) {
     const fields = new FormData(e.currentTarget);
     run(async () => {
       if (!user) {
-        const { error } = sent
-          ? await db.auth.verifyOtp({
-              email,
-              token: fields.get("otp").trim(),
-              type: "email",
-            })
-          : await db.auth.signInWithOtp({ email });
-        if (error) throw error;
-        send(true);
+        if (sent) {
+          await api({
+            action: "verify",
+            email,
+            code: fields.get("otp").trim(),
+          });
+          refresh();
+        } else {
+          await api({ action: "send", email });
+          send(true);
+        }
       } else {
         if (!stars) throw Error("Select a star rating.");
-        const { error } = await db.rpc("save_review", {
-          dish: id,
-          score: stars,
-          alias_name: fields.get("name"),
-          body: fields.get("comment"),
+        await api({
+          action: "save",
+          recipe: id,
+          stars,
+          name: fields.get("name"),
+          comment: fields.get("comment"),
         });
-        if (error) throw error;
         refresh();
       }
     });
@@ -143,13 +148,17 @@ function ReviewForm({ user, mine, id, refresh }) {
           <>
             <p>
               {sent
-                ? "Enter the code sent to " + email
+                ? "Enter the six-digit code sent to " +
+                  email +
+                  ". It expires in 10 minutes."
                 : "Verify your email to rate or comment. Your address stays private."}
             </p>
             {sent ? (
               <input
                 aria-label="Email code"
+                key="otp"
                 name="otp"
+                pattern="[0-9]{6}"
                 autoComplete="one-time-code"
                 inputMode="numeric"
                 placeholder="Email code"
@@ -221,10 +230,7 @@ function ReviewForm({ user, mine, id, refresh }) {
                 onClick={() =>
                   confirm("Delete your review?") &&
                   run(async () => {
-                    const { error } = await db.rpc("remove_review", {
-                      dish: id,
-                    });
-                    if (error) throw error;
+                    await api({ action: "remove", recipe: id });
                     refresh();
                   })
                 }
@@ -236,8 +242,8 @@ function ReviewForm({ user, mine, id, refresh }) {
               type="button"
               onClick={() =>
                 run(async () => {
-                  const { error } = await db.auth.signOut();
-                  if (error) throw error;
+                  await api({ action: "logout" });
+                  refresh();
                 })
               }
             >

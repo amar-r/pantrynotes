@@ -1,0 +1,14 @@
+{
+  "name": "pantrynotes-reviews",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern":"pantrynotes.com/api/reviews*", "zone_name":"pantrynotes.com"}],
+  "d1_databases": [{
+    "binding":"DB",
+    "database_name":"pantrynotes-reviews",
+    "database_id":"8a650799-4fd6-490b-903c-840368a353de",
+    "migrations_dir":"worker/migrations"
+  }]
+}

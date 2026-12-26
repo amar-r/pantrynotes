@@ -30,4 +30,4 @@ Recipes and reviews are public. A verified email address is required to post an 
 
 ## Implementation and evidence
 
-The React and Vite project targets GitHub Pages. The remaining original recipes are in src/data/recipes.json. The three additions are in src/data/traeger.json. The filename reflects their source. Public copy uses generic equipment names. Review permissions are defined in reviews.sql. Live reviews require a configured Supabase project and email delivery.
+The React and Vite project targets GitHub Pages. The remaining original recipes are in src/data/recipes.json. The three additions are in src/data/traeger.json. The filename reflects their source. Public copy uses generic equipment names. A Cloudflare Worker enforces review permissions with D1 storage and sends verification codes through Resend.

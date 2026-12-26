@@ -101,4 +101,6 @@ Desktop.ini
 .netlify/
 
 # Local development
-.local/ 
+.local/
+.wrangler/
+.dev.vars*
