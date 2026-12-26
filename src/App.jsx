@@ -5,6 +5,7 @@ import {
   HashRouter,
   Link,
   useLocation,
+  useNavigate,
   useParams,
   Routes,
   Route,
@@ -15,11 +16,8 @@ import {
   Moon,
   Search,
   Clock3,
-  Flame,
-  Drumstick,
-  Beef,
-  Salad,
-  ChevronRight,
+  Dices,
+  ChevronDown,
   ArrowLeft,
   ArrowDownUp,
   X,
@@ -27,13 +25,7 @@ import {
   Users,
   Weight,
   BookOpen,
-  Timer,
-  Utensils,
   ChefHat,
-  Grid2X2,
-  Hamburger,
-  Wheat,
-  Bean,
 } from "lucide-react";
 import { useTheme } from "./contexts/ThemeContext";
 import SEO from "./components/SEO";
@@ -46,28 +38,24 @@ const recipes = [
   ...grill.recipes,
   ...original.slice().sort((a, b) => b.id - a.id),
 ];
-const icons = [
-  null,
-  Salad,
-  Drumstick,
-  Bean,
-  Flame,
-  ChefHat,
-  Hamburger,
-  Wheat,
-  Drumstick,
-  Beef,
-  Drumstick,
-];
-const filters = {
-  All: Grid2X2,
-  Grilled: Flame,
-  Chicken: Drumstick,
-  Beef: Beef,
-  Pork: Utensils,
-  Seasoning: ChefHat,
-  "30 min or less": Timer,
+const flavorNotes = {
+  3: "Chili powder, cumin & a dash of hot sauce",
+  4: "Slow-smoked pork with a brown sugar crust",
+  5: "Smoked paprika, garlic & a pinch of cayenne",
+  6: "Crispy edges, sharp cheddar & toasted buns",
+  8: "Smoked paprika & melted Parmesan",
+  9: "Sharp cheddar & a hint of mustard",
+  10: "Honey, garlic & coconut aminos",
 };
+const filters = [
+  "All",
+  "Grilled",
+  "Chicken",
+  "Beef",
+  "Pork",
+  "Seasoning",
+  "30 min or less",
+];
 // Planning times include required waits. Quinoa cooking time is unspecified.
 const minutes = [0, 75, 25, 5, 720, 5, 15, 270, 45, 88, 45];
 const requiresGrains = (recipe) => [1, 2, 7].includes(recipe.id);
@@ -231,6 +219,7 @@ function Index({
   sort,
   reset,
 }) {
+  const navigate = useNavigate();
   const rows = (r) => reviews.data.filter((x) => x.recipe === r.id);
   const list = recipes.filter(
     (r) =>
@@ -255,6 +244,13 @@ function Index({
   if (order === "Highest rated")
     list.sort((a, b) => average(rows(b)) - average(rows(a)));
   if (order === "A–Z") list.sort((a, b) => a.title.localeCompare(b.title));
+  const meals = list.filter((r) => !r.tags.includes("Seasoning"));
+  const choices = meals.length > 1 ? meals : list;
+  function drawRecipe() {
+    const picked = choices[Math.floor(Math.random() * choices.length)];
+    remember(picked.id);
+    navigate("/recipe/" + picked.id, { state: { only } });
+  }
   return (
     <>
       <SEO description="Browse family recipes, pellet grill dinners and homemade seasonings." />
@@ -282,7 +278,7 @@ function Index({
             value={query}
             onChange={(e) => search(e.target.value)}
             aria-label="Search recipes or ingredients"
-            placeholder="Search recipes or ingredients…"
+            placeholder="Search recipes or ingredients"
           />
           {query && (
             <button aria-label="Clear search" onClick={() => search("")}>
@@ -290,31 +286,49 @@ function Index({
             </button>
           )}
         </div>
-        <div className="filters">
-          {Object.entries(filters).map(([name, Icon]) => (
-            <button
-              key={name}
-              aria-pressed={tag === name}
-              onClick={() => filter(name)}
-            >
-              <Icon />
-              {name === "Seasoning" ? "Seasonings" : name}
-            </button>
-          ))}
-        </div>
       </section>
       <section className="catalog">
         <div className="bar">
-          <h2>
-            {only
-              ? "Bookmarks"
-              : tag === "All"
-                ? "All recipes"
+          <h2 className="collection">
+            <label>
+              {tag === "All"
+                ? only
+                  ? "Bookmarks"
+                  : "All recipes"
                 : tag === "Seasoning"
                   ? "Seasonings"
-                  : tag}{" "}
-            <small aria-live="polite">{list.length}</small>
+                  : tag}
+              <small aria-live="polite">({list.length})</small>
+              <ChevronDown aria-hidden="true" />
+              <select
+                aria-label="Filter recipes"
+                value={tag}
+                onChange={(e) => filter(e.target.value)}
+              >
+                {filters.map((name) => (
+                  <option key={name} value={name}>
+                    {name === "All"
+                      ? only
+                        ? "All bookmarks"
+                        : "All recipes"
+                      : name === "Seasoning"
+                        ? "Seasonings"
+                        : name}
+                  </option>
+                ))}
+              </select>
+            </label>
           </h2>
+          {choices.length > 1 && (
+            <button
+              className="draw"
+              onClick={drawRecipe}
+              title="Open a random recipe from these results"
+            >
+              <Dices />
+              <span>Surprise me</span>
+            </button>
+          )}
           <label className="sort">
             <ArrowDownUp />
             {order}
@@ -352,7 +366,6 @@ function Index({
           </div>
         )}
         {list.map((r, index) => {
-          const Icon = icons[r.id];
           return (
             <Fragment key={r.id}>
               {order === "Quickest" &&
@@ -379,33 +392,30 @@ function Index({
                   to={"/recipe/" + r.id}
                   state={{ only }}
                 >
-                  <span className={"tile tone" + r.id}>
-                    <Icon />
-                  </span>
                   <div className="name">
                     <h3>{r.title}</h3>
-                    {prep[r.id] && <div className="prep">{prep[r.id]}</div>}
-                    <div className="tags">
-                      {r.tags.slice(0, 3).join("  ·  ")}
+                    <div className="recipe-note">
+                      {prep[r.id] || flavorNotes[r.id]}
                     </div>
                   </div>
-                  <span className="time">
-                    <Clock3 />
-                    {timeLabel(r, true)}
-                  </span>
-                  {reviews.enabled ? (
-                    <Rating rows={rows(r)} />
-                  ) : (
-                    <span className="time yield">
-                      <YieldIcon r={r} />
-                      {r.servings
-                        .replace("Serves 4 with leftovers", "4 + leftovers")
-                        .replace(" servings", "")
-                        .replace("Seasons 2 lbs of meat", "2 lbs of meat")
-                        .replace("For 1-2 lbs chicken", "1–2 lbs chicken")}
+                  <div className="recipe-meta">
+                    <span className="time">
+                      <Clock3 />
+                      {timeLabel(r, true)}
                     </span>
-                  )}
-                  <ChevronRight className="arrow" />
+                    {reviews.enabled ? (
+                      <Rating rows={rows(r)} />
+                    ) : (
+                      <span className="time yield">
+                        <YieldIcon r={r} />
+                        {r.servings
+                          .replace("Serves 4 with leftovers", "4 + leftovers")
+                          .replace(" servings", "")
+                          .replace("Seasons 2 lbs of meat", "2 lbs of meat")
+                          .replace("For 1-2 lbs chicken", "1–2 lbs chicken")}
+                      </span>
+                    )}
+                  </div>
                 </Link>
                 <Save {...{ r, saved, toggle }} />
               </div>
